@@ -13,3 +13,4 @@ Archivos:
 - RetroAmp-1.5-portable.zip: versión portátil, sin instalar.
 - RetroAmp-1.5-actualizacion.zip: lo usa el actualizador interno (desde la 1.4 se actualiza solo).
 - ELARCAST-1.5-android.apk: versión para Android.
+
