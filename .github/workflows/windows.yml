@@ -1,0 +1,60 @@
+# Arma la versión de Windows (instalador, portable y actualización) y la deja como BORRADOR de lanzamiento.
+# El borrador no lo ve nadie hasta que Elar pulse "Publish release" en GitHub.
+name: Windows (borrador de lanzamiento)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows.yml', 'instalador/NOTAS.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: windows
+  cancel-in-progress: true
+jobs:
+  win:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas (mono y NSIS)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq mono-devel nsis zip unzip > /dev/null
+      - name: Base de la versión anterior (programas de datos\bin)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.4 -p 'RetroAmp-1.4-portable.zip' -D base
+          cd base && unzip -q RetroAmp-1.4-portable.zip && ls RetroAmp
+      - name: Compilar RetroAmp.exe
+        run: |
+          V=$(grep -oP 'AssemblyInformationalVersion\("\K[^"]+' Program.cs); echo "V=$V" >> "$GITHUB_ENV"
+          WV=base/RetroAmp/datos/bin/webview2; A=/usr/lib/mono/4.5-api
+          mcs -langversion:5 -nostdlib -noconfig -target:winexe -platform:anycpu -optimize+ -nowarn:618 -out:RetroAmp.exe -win32icon:RetroAmp.ico \
+            -r:$A/mscorlib.dll -r:$A/System.dll -r:$A/System.Core.dll -r:$A/System.Web.Extensions.dll -r:$A/System.Windows.Forms.dll \
+            -r:$A/System.Drawing.dll -r:$A/System.Xml.dll -r:$A/System.IO.Compression.dll -r:$A/System.IO.Compression.FileSystem.dll \
+            -r:$WV/Microsoft.Web.WebView2.Core.dll -r:$WV/Microsoft.Web.WebView2.WinForms.dll *.cs
+      - name: Armar los paquetes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          P=base/RetroAmp
+          cp RetroAmp.exe RetroAmp.ico LEEME.txt $P/
+          cp RetroAmp.html RetroAmp.ico Detener-RetroAmp.bat $P/datos/
+          rm -rf $P/datos/skins && mkdir -p $P/datos/skins && cp skins/*.wsz $P/datos/skins/
+          mkdir -p out && cd base
+          zip -qr -9 ../out/RetroAmp-$V-portable.zip RetroAmp
+          unzip -Z1 RetroAmp-1.4-portable.zip | grep -v '/$' | grep -v '^RetroAmp/media/' | grep -v '^RetroAmp/datos/bin/' > lista.txt
+          zip -q -9 ../out/RetroAmp-$V-actualizacion.zip -@ < lista.txt
+          cd ..
+          mkdir -p inst/app && cp -r base/RetroAmp inst/app/RetroAmp && cp instalador/RetroAmp.nsi inst/
+          (cd inst && makensis -V2 RetroAmp.nsi) && (cd inst && zip -q -9 ../out/RetroAmp-$V-Instalador.zip RetroAmp-$V-Setup.exe)
+          (cd out && sha256sum *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          gh release download android-pruebas -p "RetroAmp-$V-android.apk" -D out && mv out/RetroAmp-$V-android.apk out/ELARCAST-$V-android.apk || true
+          ls -la out
+      - name: Crear el borrador del lanzamiento
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="v$V"
+          if gh release view "$T" --json isDraft -q .isDraft 2>/dev/null | grep -q false; then echo "La $T ya está publicada: no se toca"; exit 0; fi
+          gh release delete "$T" -y 2>/dev/null || true
+          gh release create "$T" --draft --target main --title "ELARCAST $V" --notes-file instalador/NOTAS.txt out/*

@@ -1,4 +1,5 @@
-﻿RetroAmp 1.4 - Reproductor retro: YouTube, TV en vivo, radios y tu música
+﻿ELARCAST 1.5 (antes RetroAmp) - Reproductor multimedia: YouTube, TV en vivo, radios y tu música
+Nuevo diseño moderno estilo Spotify. Los temas retro y los skins siguen en Ajustes > Apariencia.
 =========================================================================
 Proyecto de Elar Castro: https://github.com/ElarCastro/RetroAmp
 
@@ -15,13 +16,13 @@ SI WINDOWS PREGUNTA SI ESTÁS SEGURO DE EJECUTARLO
   clic derecho en el .zip > Propiedades > marca "Desbloquear" > Aceptar.
 - Si aparece "Windows protegió su PC": Más información > Ejecutar de todas formas.
 
-SI YA USABAS UNA VERSIÓN ANTERIOR (RetroAmp 1.1/1.2/1.3, WINAMP_Plus o WinampYT)
-- Con el instalador: ejecuta RetroAmp-1.4-Setup.exe. Se instala en la misma
+SI YA USABAS UNA VERSIÓN ANTERIOR (RetroAmp 1.1/1.2/1.3/1.4, WINAMP_Plus o WinampYT)
+- Con el instalador: ejecuta RetroAmp-1.5-Setup.exe. Se instala en la misma
   carpeta que la anterior y conserva tus listas, ajustes y la opción de iniciar
   con Windows.
 - Con la versión portable: cierra el programa anterior y copia todo el
   contenido de este zip dentro de su carpeta (reemplazar).
-En los dos casos, al abrir RetroAmp 1.4 acomoda solo tus archivos en
+En los dos casos, al abrir ELARCAST 1.5 acomoda solo tus archivos en
 "datos" y "media" y borra únicamente los archivos viejos del programa
 (WinampYT.exe, WINAMP_Plus.exe y similares). No se pierde nada.
 Las canciones que la 1.1 guardaba en Música\RetroAmp se pueden copiar a
