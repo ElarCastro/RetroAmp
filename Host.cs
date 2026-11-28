@@ -123,7 +123,7 @@ namespace RetroAmp
             MaximizeBox = false;
             StartPosition = FormStartPosition.Manual;
             BackColor = Color.FromArgb(17, 17, 24);
-            Text = "RetroAmp";
+            Text = "ELARCAST";
             ShowInTaskbar = true;
             ClientSize = new Size(470, 150);
             Icon = Icon.FromHandle(MakeAppIcon());
@@ -345,8 +345,8 @@ namespace RetroAmp
                 case "title":
                     {
                         string t = m.Length > 6 ? m.Substring(6) : "";
-                        Text = t.Length > 0 ? t : "RetroAmp";
-                        try { tray.Text = t.Length > 60 ? t.Substring(0, 60) + "..." : (t.Length > 0 ? t : "RetroAmp"); } catch { }
+                        Text = t.Length > 0 ? t : "ELARCAST";
+                        try { tray.Text = t.Length > 60 ? t.Substring(0, 60) + "..." : (t.Length > 0 ? t : "ELARCAST"); } catch { }
                         if (tb != null) { try { tb.SetThumbnailTooltip(Handle, Text); } catch { } }
                     }
                     break;
@@ -930,7 +930,7 @@ namespace RetroAmp
             cm.Items.Add(new ToolStripMenuItem("Salir", null, delegate { Close(); }));
             tray = new NotifyIcon();
             tray.Icon = Icon;
-            tray.Text = "RetroAmp";
+            tray.Text = "ELARCAST";
             tray.ContextMenuStrip = cm;
             tray.Visible = true;
             tray.MouseClick += delegate (object s, MouseEventArgs e) { if (e.Button == MouseButtons.Left) ShowMe(); };
@@ -1065,7 +1065,7 @@ namespace RetroAmp
             StartPosition = FormStartPosition.Manual;
             ShowInTaskbar = false;
             BackColor = Color.FromArgb(17, 17, 24);
-            Text = "RetroAmp";
+            Text = "ELARCAST";
             MinimumSize = new Size(200, 60);
             Web = new WebView2();
             Web.Dock = DockStyle.Fill;

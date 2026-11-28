@@ -1,4 +1,4 @@
-; Instalador de RetroAmp 1.4 (NSIS 3)
+; Instalador de ELARCAST 1.5 (NSIS 3)
 ; Compilar:  makensis instalador\RetroAmp.nsi   (con la carpeta lista en instalador\app\RetroAmp)
 Unicode true
 SetCompressor /SOLID lzma
@@ -7,22 +7,22 @@ RequestExecutionLevel user
 ManifestDPIAware true
 
 !define APP       "RetroAmp"
-!define VERSION   "1.4"
-!define VERSION4  "1.4.0.0"
+!define VERSION   "1.5"
+!define VERSION4  "1.5.0.0"
 !define SRC       "app\RetroAmp"
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\RetroAmp"
 !define RUNKEY    "Software\Microsoft\Windows\CurrentVersion\Run"
 
-Name "${APP}"
-Caption "Instalar ${APP} ${VERSION}"
+Name "ELARCAST"
+Caption "Instalar ELARCAST ${VERSION}"
 OutFile "RetroAmp-${VERSION}-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\RetroAmp"
 InstallDirRegKey HKCU "Software\RetroAmp" "InstallDir"
 BrandingText "RetroAmp ${VERSION}"
 
 VIProductVersion "${VERSION4}"
-VIAddVersionKey /LANG=1034 "ProductName" "RetroAmp"
-VIAddVersionKey /LANG=1034 "FileDescription" "Instalador de RetroAmp"
+VIAddVersionKey /LANG=1034 "ProductName" "ELARCAST"
+VIAddVersionKey /LANG=1034 "FileDescription" "Instalador de ELARCAST"
 VIAddVersionKey /LANG=1034 "FileVersion" "${VERSION4}"
 VIAddVersionKey /LANG=1034 "ProductVersion" "${VERSION}"
 VIAddVersionKey /LANG=1034 "LegalCopyright" "Elar Castro"
@@ -112,7 +112,7 @@ Section "RetroAmp (programa)" SecMain
 
   SetOutPath "$INSTDIR"
   CreateDirectory "$SMPROGRAMS\RetroAmp"
-  CreateShortcut "$SMPROGRAMS\RetroAmp\RetroAmp.lnk" "$INSTDIR\RetroAmp.exe" "" "$INSTDIR\RetroAmp.exe" 0 SW_SHOWNORMAL "" "Reproductor retro de música y video"
+  CreateShortcut "$SMPROGRAMS\RetroAmp\RetroAmp.lnk" "$INSTDIR\RetroAmp.exe" "" "$INSTDIR\RetroAmp.exe" 0 SW_SHOWNORMAL "" "ELARCAST - reproductor multimedia"
   CreateShortcut "$SMPROGRAMS\RetroAmp\Cerrar RetroAmp.lnk" "$INSTDIR\RetroAmp.exe" "/salir" "$INSTDIR\RetroAmp.exe" 0
   CreateShortcut "$SMPROGRAMS\RetroAmp\Manual de usuario.lnk" "$INSTDIR\ManualUsuario.pdf"
   CreateShortcut "$SMPROGRAMS\RetroAmp\Mis archivos (media).lnk" "$INSTDIR\media"
@@ -121,7 +121,7 @@ Section "RetroAmp (programa)" SecMain
 
   WriteUninstaller "$INSTDIR\Desinstalar.exe"
   WriteRegStr HKCU "Software\RetroAmp" "InstallDir" "$INSTDIR"
-  WriteRegStr HKCU "${UNINSTKEY}" "DisplayName" "RetroAmp"
+  WriteRegStr HKCU "${UNINSTKEY}" "DisplayName" "ELARCAST"
   WriteRegStr HKCU "${UNINSTKEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${UNINSTKEY}" "Publisher" "Elar Castro"
   WriteRegStr HKCU "${UNINSTKEY}" "URLInfoAbout" "https://github.com/ElarCastro/RetroAmp"
@@ -138,7 +138,7 @@ SectionEnd
 
 Section "Acceso directo en el escritorio" SecDesk
   SetShellVarContext current
-  CreateShortcut "$DESKTOP\RetroAmp.lnk" "$INSTDIR\RetroAmp.exe" "" "$INSTDIR\RetroAmp.exe" 0 SW_SHOWNORMAL "" "Reproductor retro de música y video"
+  CreateShortcut "$DESKTOP\RetroAmp.lnk" "$INSTDIR\RetroAmp.exe" "" "$INSTDIR\RetroAmp.exe" 0 SW_SHOWNORMAL "" "ELARCAST - reproductor multimedia"
 SectionEnd
 
 ; Desmarcado por defecto: lo elige el usuario

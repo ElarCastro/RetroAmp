@@ -9,15 +9,15 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("RetroAmp")]
-[assembly: AssemblyProduct("RetroAmp")]
-[assembly: AssemblyDescription("RetroAmp - reproductor retro de musica y video")]
+[assembly: AssemblyTitle("ELARCAST")]
+[assembly: AssemblyProduct("ELARCAST")]
+[assembly: AssemblyDescription("ELARCAST - reproductor multimedia")]
 [assembly: AssemblyCompany("Elar Castro")]
 [assembly: AssemblyCopyright("Elar Castro - github.com/ElarCastro/RetroAmp")]
 [assembly: AssemblyTrademark("")]
-[assembly: AssemblyVersion("1.4.0.0")]
-[assembly: AssemblyFileVersion("1.4.0.0")]
-[assembly: AssemblyInformationalVersion("1.4")]
+[assembly: AssemblyVersion("1.5.0.0")]
+[assembly: AssemblyFileVersion("1.5.0.0")]
+[assembly: AssemblyInformationalVersion("1.5")]
 
 namespace RetroAmp
 {
@@ -72,7 +72,7 @@ namespace RetroAmp
                 catch (Exception ex)
                 {
                     try { Directory.CreateDirectory(Path.Combine(root, "datos")); File.AppendAllText(Path.Combine(root, "datos\\registro.txt"), "[" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "] ERROR: " + ex + Environment.NewLine); } catch { }
-                    MessageBox.Show("RetroAmp no pudo arrancar:\n\n" + ex.Message, "RetroAmp", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("ELARCAST no pudo arrancar:\n\n" + ex.Message, "ELARCAST", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return 1;
                 }
             }
@@ -376,10 +376,10 @@ namespace RetroAmp
             if (!Directory.Exists(Path.Combine(root, "datos\\bin\\webview2")) && !Directory.Exists(Path.Combine(root, "bin\\webview2"))   // bin\ suelto: versiones 1.0/1.1
                 && Environment.GetEnvironmentVariable("RETROAMP_NAVEGADOR") == null)
             {
-                MessageBox.Show("A esta copia de RetroAmp le falta la carpeta datos\\bin (la ventana del programa y sus herramientas).\n\n" +
+                MessageBox.Show("A esta copia de ELARCAST le falta la carpeta datos\\bin (la ventana del programa y sus herramientas).\n\n" +
                     "Seguramente abriste el paquete «actualizacion», que solo usa el actualizador interno.\n\n" +
-                    "Instala RetroAmp con el Instalador o usa la versión portable (los archivos «Instalador.zip» o «portable.zip») de github.com/ElarCastro/RetroAmp/releases",
-                    "RetroAmp", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    "Instala ELARCAST con el Instalador o usa la versión portable (los archivos «Instalador.zip» o «portable.zip») de github.com/ElarCastro/RetroAmp/releases",
+                    "ELARCAST", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return 1;
             }
             Paths p = MakePaths(root);
@@ -419,10 +419,10 @@ namespace RetroAmp
                     if (ver == null)
                     {
                         hostErr = "WebView2 Runtime no esta instalado en este equipo";
-                        if (MessageBox.Show("Este equipo no tiene Microsoft Edge WebView2, que RetroAmp usa para su ventana propia.\n\n" +
+                        if (MessageBox.Show("Este equipo no tiene Microsoft Edge WebView2, que ELARCAST usa para su ventana propia.\n\n" +
                             "Voy a abrir el reproductor en Chrome o Edge (sin modo fantasma ni botones en la barra de tareas).\n\n" +
                             "¿Quieres abrir la pagina de descarga de WebView2 (gratis, de Microsoft)?",
-                            "RetroAmp", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                            "ELARCAST", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
                             try { Process.Start("https://go.microsoft.com/fwlink/p/?LinkId=2124703"); } catch { }
                     }
                 }
@@ -486,7 +486,7 @@ namespace RetroAmp
                 if (exe != null) Process.Start(exe, "--app=" + url + " --window-size=500,760 --autoplay-policy=no-user-gesture-required");
                 else Process.Start(url);
             }
-            catch { MessageBox.Show("Abre en tu navegador: " + url, "RetroAmp"); }
+            catch { MessageBox.Show("Abre en tu navegador: " + url, "ELARCAST"); }
         }
 
         static void BrowserMode(Server srv, Hashtable ctx)
@@ -498,10 +498,10 @@ namespace RetroAmp
             cm.Items.Add(new ToolStripMenuItem("Salir", null, delegate { ctx["Stop"] = true; }));
             tray.ContextMenuStrip = cm;
             tray.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location);
-            tray.Text = "RetroAmp (en el navegador)";
+            tray.Text = "ELARCAST (en el navegador)";
             tray.Visible = true;
             tray.MouseClick += delegate (object s, MouseEventArgs e) { if (e.Button == MouseButtons.Left) OpenBrowser(srv.StartUrl); };
-            tray.ShowBalloonTip(6000, "RetroAmp", "Se abrio en el navegador. Para cerrar RetroAmp usa este icono > Salir.", ToolTipIcon.Info);
+            tray.ShowBalloonTip(6000, "ELARCAST", "Se abrio en el navegador. Para cerrar ELARCAST usa este icono > Salir.", ToolTipIcon.Info);
             System.Windows.Forms.Timer t = new System.Windows.Forms.Timer();
             t.Interval = 300;
             t.Tick += delegate
