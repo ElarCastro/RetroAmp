@@ -22,6 +22,9 @@ android {
             storePassword System.getenv('RA_KS_PASS') ?: 'retroamp-pruebas'
             keyAlias System.getenv('RA_KEY_ALIAS') ?: 'pruebas'
             keyPassword System.getenv('RA_KEY_PASS') ?: 'retroamp-pruebas'
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
         }
     }
     buildTypes {
