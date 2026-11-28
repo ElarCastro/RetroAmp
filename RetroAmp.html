@@ -1109,6 +1109,90 @@
   body.mx #djWin > .titlebar{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Cpath d='M12 3.5v3'/%3E%3C/svg%3E");--c1:#e8946a;--c2:#e07fa8}
   body.mx #recWin > .titlebar{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Ccircle cx='12' cy='12' r='3.5' fill='black'/%3E%3C/svg%3E");--c1:#ef7a8c;--c2:#e8946a}
   body.mx #updWin > .titlebar{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z'/%3E%3Cpath d='M12 11v5M9.5 13.5 12 16l2.5-2.5'/%3E%3C/svg%3E");--c1:#46c3b4;--c2:#8f7ff0}
+  /* ======================================================================
+     ELARCAST · estilo Spotify (negro, paneles redondeados, títulos grandes)
+     ====================================================================== */
+  body[data-theme=elarcast]{--mx-bg:#000;--mx-panel:#121212;--mx-raised:#1f1f1f;--mx-hover:rgba(255,255,255,.08);--mx-muted:#b3b3b3;--mx-faint:#7a7a7a;--mx-text:#fff}
+  body.mx{background:#000}
+  html:has(body.mx){background:#000}
+  body.mx #plWin{--w1:#7b6be0}
+  body.mx #resWin{--w1:#2fa596}
+  body.mx #libWin{--w1:#c98a4a}
+  body.mx #scrWin{--w1:#c0638e}
+  body.mx #eqWin{--w1:#3f86c0}
+  body.mx #optWin{--w1:#6c6c8c}
+  body.mx #helpWin{--w1:#3fae78}
+  body.mx #djWin{--w1:#c97448}
+  body.mx #recWin{--w1:#c95a6c}
+  body.mx #updWin{--w1:#2fa596}
+  body.mx .win:not(#main){border:0;border-radius:10px;margin:0 8px 8px 0;height:calc(100% - 8px) !important;padding:20px 22px 16px;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--w1,#7b6be0) 42%,#121212) 0,#121212 230px,#121212 100%)}
+  body.mx .win:not(#main) > .titlebar{margin:4px 0 20px;gap:18px}
+  body.mx .win:not(#main) > .titlebar::before{width:64px;height:64px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+  body.mx .win:not(#main) > .titlebar::after{width:64px;height:64px;top:calc(50% - 32px);-webkit-mask-size:30px;mask-size:30px;background:rgba(10,10,16,.85)}
+  body.mx .win:not(#main) > .titlebar .ttl{font:800 30px/1.1 var(--mx-font);letter-spacing:-.02em;color:#fff;text-transform:lowercase}
+  body.mx .win:not(#main) > .titlebar .ttl::first-letter{text-transform:uppercase}
+  body.mx #mainBar{background:transparent}
+  /* navegación */
+  body.mx #mobTabs button{color:#b3b3b3;font-weight:700}
+  body.mx #mobTabs button:hover{color:#fff;background:transparent}
+  body.mx #mobTabs button.on{color:#fff;background:rgba(255,255,255,.08);box-shadow:none}
+  body.mx #mobTabs .mxbrand b{font-size:24px;letter-spacing:.02em}
+  @media (min-width:900px){
+    body.mx{--mx-side-w:248px;--mx-ph:86px;--mx-top:52px}
+    body.mx #mobTabs{left:8px;top:8px;bottom:var(--mx-ph);width:calc(var(--mx-side-w) - 16px);border-radius:10px;background:#121212;padding:20px 10px 14px}
+    body.mx #mainBar{top:0;height:var(--mx-top)}
+    body.mx #mobTabs button svg{width:34px;height:34px;padding:7px;border-radius:6px;background:#242424;color:var(--nc)}
+    body.mx #mobTabs button.on svg{background:var(--nc);color:#000}
+  }
+  /* botones tipo pastilla */
+  body.mx .cbtn{background:transparent;border:1px solid #535353;color:#fff;font-weight:700;letter-spacing:.02em;transition:transform .1s,border-color .15s}
+  body.mx .cbtn:hover{background:transparent;border-color:#fff;transform:scale(1.03)}
+  body.mx .cbtn.on{background:#fff;color:#000;border-color:#fff} body.mx .cbtn.on::before{color:#000}
+  body.mx #bAdd,body.mx #libPlayAll,body.mx #updGo{background:var(--mx-tq);color:#000;border:0}
+  body.mx #bAdd:hover,body.mx #libPlayAll:hover,body.mx #updGo:hover{background:#5fd8c8}
+  body.mx .sel, body.mx .lcdinput, body.mx input[type=text], body.mx input[type=search], body.mx input:not([type]){background:#242424 !important;border:1px solid transparent !important;border-radius:500px}
+  body.mx select.sel{border-radius:8px}
+  body.mx .sel:focus, body.mx input:focus{border-color:#fff !important;box-shadow:none}
+  /* listas */
+  body.mx .list li{border-radius:6px}
+  body.mx .list li:hover{background:rgba(255,255,255,.08)}
+  body.mx .list li.sel{background:rgba(255,255,255,.14);color:#fff}
+  body.mx .list li.cur{background:transparent;box-shadow:none}
+  body.mx .list li.cur:hover{background:rgba(255,255,255,.08)}
+  body.mx .list li.cur, body.mx .list li.cur .t, body.mx .list li.cur .n{color:var(--mx-tq)}
+  body.mx #prefTree li.sel{background:rgba(255,255,255,.12);box-shadow:none}
+  /* reproductor */
+  body.mx #main{background:#000;border:0}
+  body.mx #main::before{display:none}
+  body.mx #bPlay, body.mx #bPause{width:40px !important;height:40px !important;background:#fff !important;color:#000 !important;box-shadow:none}
+  body.mx #bPlay::before, body.mx #bPause::before{width:20px !important;height:20px !important}
+  body.mx #main .controls .cbtn{color:#b3b3b3} body.mx #main .controls .cbtn:hover{color:#fff;background:transparent}
+  body.mx #bShuf.on, body.mx #bRep.on{color:var(--mx-tq)}
+  body.mx #mxArt{width:56px;height:56px;border-radius:4px;background:#282828;color:#b3b3b3}
+  body.mx #seek, body.mx #vol, body.mx #bal{accent-color:#fff}
+  body.mx #seek:hover, body.mx #vol:hover{accent-color:var(--mx-tq)}
+  @media (max-width:899px){
+    body.mx{--mx-ph:60px}
+    body.mx .win:not(#main){margin:0 8px 8px;border-radius:10px}
+    body.mx .win:not(#main) > .titlebar::before{width:52px;height:52px}
+    body.mx .win:not(#main) > .titlebar::after{width:52px;height:52px;top:calc(50% - 26px);-webkit-mask-size:24px;mask-size:24px}
+    body.mx .win:not(#main) > .titlebar .ttl{font-size:23px}
+    body.mx #mobTabs{background:linear-gradient(180deg,rgba(0,0,0,.6),#000 40%);border-top:0;backdrop-filter:none}
+    body.mx #mobTabs button.on svg{width:23px;height:23px;padding:0;border-radius:0;background:transparent;color:#fff}
+    body.mx #mobTabs button.on, body.mx #mobTabs button.on span{color:#fff}
+    body.mx #mobTabs button svg{color:#b3b3b3}
+    body.mx #main{left:8px;right:8px;border:0;border-radius:8px;background:color-mix(in srgb,#7b6be0 30%,#1a1a1a)}
+    body.mx #mxArt{width:44px;height:44px;border-radius:4px}
+    body.mx #bPlay, body.mx #bPause{width:40px !important;height:40px !important;background:transparent !important;color:#fff !important}
+    body.mx #bPlay::before, body.mx #bPause::before{width:26px !important;height:26px !important}
+    body.mx #seek{background:rgba(255,255,255,.2) !important;margin:0 8px !important;width:calc(100% - 16px) !important;border-radius:2px;height:2px}
+    body.mx #seek::-webkit-slider-thumb{height:2px;box-shadow:-2000px 0 0 2000px #fff}
+    body.mx.mxbig #main{background:linear-gradient(180deg,color-mix(in srgb,#7b6be0 55%,#121212) 0%,#121212 70%) !important;border-radius:0}
+    body.mx.mxbig #bPlay, body.mx.mxbig #bPause{width:66px !important;height:66px !important;background:#fff !important;color:#000 !important}
+    body.mx.mxbig #mxArt{border-radius:8px}
+  }
+  body.android.mx .list li{padding-top:10px;padding-bottom:10px}
 </style>
 </head>
 <body>
