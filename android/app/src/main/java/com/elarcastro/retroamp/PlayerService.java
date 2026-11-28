@@ -77,7 +77,7 @@ public class PlayerService extends Service {
             ch.setShowBadge(false);
             nm.createNotificationChannel(ch);
         }
-        session = new MediaSessionCompat(this, "RetroAmp");
+        session = new MediaSessionCompat(this, "ELARCAST");
         session.setCallback(new MediaSessionCompat.Callback() {
             @Override public void onPlay() { MainActivity.js("window.raCmd&&raCmd('play')"); }
             @Override public void onPause() { MainActivity.js("window.raCmd&&raCmd('pause')"); }
@@ -117,7 +117,7 @@ public class PlayerService extends Service {
     Notification build() {
         boolean playing = "play".equals(state) || "load".equals(state);
         MediaMetadataCompat.Builder mb = new MediaMetadataCompat.Builder()
-                .putString(MediaMetadataCompat.METADATA_KEY_TITLE, title.isEmpty() ? "RetroAmp" : title)
+                .putString(MediaMetadataCompat.METADATA_KEY_TITLE, title.isEmpty() ? "ELARCAST" : title)
                 .putString(MediaMetadataCompat.METADATA_KEY_ARTIST, artist);
         if (cover != null) mb.putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, cover);
         session.setMetadata(mb.build());
@@ -130,7 +130,7 @@ public class PlayerService extends Service {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         NotificationCompat.Builder b = new NotificationCompat.Builder(this, CH)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle(title.isEmpty() ? "RetroAmp" : title)
+                .setContentTitle(title.isEmpty() ? "ELARCAST" : title)
                 .setContentText(artist)
                 .setContentIntent(open)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
