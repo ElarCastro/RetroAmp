@@ -7,8 +7,8 @@ RequestExecutionLevel user
 ManifestDPIAware true
 
 !define APP       "RetroAmp"
-!define VERSION   "1.5"
-!define VERSION4  "1.5.0.0"
+!define VERSION   "1.5.1"
+!define VERSION4  "1.5.1.0"
 !define SRC       "app\RetroAmp"
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\RetroAmp"
 !define RUNKEY    "Software\Microsoft\Windows\CurrentVersion\Run"
@@ -18,7 +18,7 @@ Caption "Instalar ELARCAST ${VERSION}"
 OutFile "RetroAmp-${VERSION}-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\RetroAmp"
 InstallDirRegKey HKCU "Software\RetroAmp" "InstallDir"
-BrandingText "RetroAmp ${VERSION}"
+BrandingText "ELARCAST ${VERSION}"
 
 VIProductVersion "${VERSION4}"
 VIAddVersionKey /LANG=1034 "ProductName" "ELARCAST"
@@ -37,7 +37,7 @@ VIAddVersionKey /LANG=1034 "Comments" "github.com/ElarCastro/RetroAmp"
 !define MUI_ABORTWARNING
 !define MUI_COMPONENTSPAGE_SMALLDESC
 
-!define MUI_WELCOMEPAGE_TITLE "Bienvenido a RetroAmp ${VERSION}"
+!define MUI_WELCOMEPAGE_TITLE "Bienvenido a ELARCAST ${VERSION}"
 !define MUI_WELCOMEPAGE_TEXT "ELARCAST, reproductor multimedia de música, videos y películas: YouTube, la música de tu PC, radios, Internet TV, consola DJ, skins clásicos y más.$\r$\n$\r$\nSe instala solo para tu usuario (no pide permisos de administrador). Si ELARCAST (o una versión anterior: RetroAmp 1.1 a 1.4, WINAMP_Plus o WinampYT) está abierto, se cerrará; tus listas y ajustes se conservan.$\r$\n$\r$\nPulsa Siguiente para continuar."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\RetroAmp.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Abrir RetroAmp ahora"

@@ -15,9 +15,9 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Elar Castro")]
 [assembly: AssemblyCopyright("Elar Castro - github.com/ElarCastro/RetroAmp")]
 [assembly: AssemblyTrademark("")]
-[assembly: AssemblyVersion("1.5.0.0")]
-[assembly: AssemblyFileVersion("1.5.0.0")]
-[assembly: AssemblyInformationalVersion("1.5")]
+[assembly: AssemblyVersion("1.5.1.0")]
+[assembly: AssemblyFileVersion("1.5.1.0")]
+[assembly: AssemblyInformationalVersion("1.5.1")]
 
 namespace RetroAmp
 {

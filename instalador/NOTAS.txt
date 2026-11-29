@@ -1,4 +1,6 @@
-ELARCAST 1.5 (antes RetroAmp)
+ELARCAST 1.5.1 (antes RetroAmp)
+
+1.5.1: en Windows, las ventanas que estaban sueltas (Búsqueda, Lista, etc.) ahora se abren dentro de ELARCAST.
 
 Nuevo nombre y nuevo diseño, al estilo de Spotify:
 - Fondo negro, barra lateral con íconos de colores y paneles redondeados con títulos grandes.
@@ -9,8 +11,7 @@ Nuevo nombre y nuevo diseño, al estilo de Spotify:
 Todo lo demás sigue igual: YouTube, TV en vivo, radios, tu música, descargas, grabadora, consola DJ y tus listas y ajustes. Los temas retro y los skins siguen en Ajustes > Apariencia.
 
 Archivos:
-- RetroAmp-1.5-Instalador.zip: instalador para Windows (recomendado).
-- RetroAmp-1.5-portable.zip: versión portátil, sin instalar.
-- RetroAmp-1.5-actualizacion.zip: lo usa el actualizador interno (desde la 1.4 se actualiza solo).
-- ELARCAST-1.5-android.apk: versión para Android.
-
+- RetroAmp-1.5.1-Instalador.zip: instalador para Windows (recomendado).
+- RetroAmp-1.5.1-portable.zip: versión portátil, sin instalar.
+- RetroAmp-1.5.1-actualizacion.zip: lo usa el actualizador interno (desde la 1.4 se actualiza solo).
+- ELARCAST-1.5.1-android.apk: versión para Android.

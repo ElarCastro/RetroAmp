@@ -1463,7 +1463,8 @@
       </ol>
       <p>Cualquier botón muestra una explicación si dejas el mouse encima un momento.</p>
 
-      <h3 id="hNuevo">NOVEDADES DE ESTA VERSIÓN (1.5)</h3>
+      <h3 id="hNuevo">NOVEDADES DE ESTA VERSIÓN (1.5.1)</h3>
+      <ul><li><b>1.5.1:</b> en Windows, las ventanas que estaban sueltas (Búsqueda, Lista, etc.) ahora se abren dentro de ELARCAST.</li></ul>
       <ul>
         <li><b>Nuevo nombre y nuevo diseño: ELARCAST</b>, al estilo de Spotify: fondo negro, barra lateral con íconos de colores (abajo en el celular), paneles redondeados con títulos grandes, botones con íconos y el reproductor siempre visible abajo con la carátula y el botón play blanco.</li>
         <li>Una sección a la vez: Lista, Buscar, Biblioteca, Video, Ecualizador, DJ, Ajustes y Ayuda. Arrastra la esquina de abajo a la derecha para cambiar el tamaño de la ventana.</li>
@@ -1743,7 +1744,7 @@
       </ul>
 
       <h3 id="hAcerca">ACERCA DE</h3>
-      <p id="helpVer">ELARCAST · Versión 1.5 · gratuito, para uso personal · <a href="https://github.com/ElarCastro/RetroAmp" class="xlink" data-ext title="Abrir en el navegador">github.com/ElarCastro/RetroAmp</a></p>
+      <p id="helpVer">ELARCAST · Versión 1.5.1 · gratuito, para uso personal · <a href="https://github.com/ElarCastro/RetroAmp" class="xlink" data-ext title="Abrir en el navegador">github.com/ElarCastro/RetroAmp</a></p>
       <p>Proyecto de Elar Castro, basado en WinampYT / WINAMP_Plus y mejorado con la ayuda de Claude (Anthropic).</p>
       <p>Usa yt-dlp, Deno, FFmpeg, hls.js (licencia Apache 2.0, en lib) y Microsoft WebView2, y la fuente VT323 (licencia OFL). Las listas de TV incluidas son de iptv-org. No tiene relación con YouTube, Google, Spotify ni con ningún otro reproductor; sus marcas son de sus dueños.</p>
     </div>
@@ -5407,6 +5408,7 @@ mp3Busy = true; msg(`${video ? 'Video' : 'MP3'}: ${n} ${n > 1 ? 'descargas' : 'd
     });
   }
   function floatMod(id, quiet) {
+    if (isMx()) return;   // ELARCAST: todo va dentro de la ventana principal
     if (FLOAT[id]) { try { FLOAT[id].focus(); } catch (e) {} return; }
     const w = el[id];
     if (w.hidden) { const k = MODS[id]; if (k) { S[k] = true; applyPanels(); } else w.hidden = false; }
@@ -5521,6 +5523,7 @@ mp3Busy = true; msg(`${video ? 'Video' : 'MP3'}: ${n} ${n > 1 ? 'descargas' : 'd
   function restoreFloats() {
     floatsReady = true; autoFloat();
     if (!HOST) { S.floats = {}; return; }   // en el navegador no se reabren solas
+    if (isMx()) S.floats = {};
     Object.keys(S.floats).forEach(id => { if (isMod(id) && !FLOAT[id] && (!MODS[id] || S[MODS[id]])) floatMod(id, true); });
     // ya está todo en su lugar: el programa se muestra (antes espera fuera de la pantalla para no "brincar" de tamaño)
     // espera a que cada ventana suelta ya tenga su parte adentro (máx. 5 s) para medir la principal ya chica
